@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Editează sesiune</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f7ff;
+        }
+        h1 {
+            text-align: center;
+            background: #0066cc;
+            color: white;
+            padding: 15px;
+        }
+        form {
+            max-width: 500px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover { background: #004999; }
+    </style>
+</head>
+<body>
+
+<h1>Editează sesiune</h1>
+
+<form method="POST">
+    <label>Lacul:</label>
+    <input type="text" name="lake" value="{{ session.lake }}" required>
+
+    <label>Data:</label>
+    <input type="date" name="date" value="{{ session.date }}" required>
+
+    <label>Durata (ore):</label>
+    <input type="number" name="duration" value="{{ session.duration }}" required>
+
+    <label>Stand:</label>
+    <input type="text" name="stand" value="{{ session.stand }}" required>
+
+    <label>Lansete:</label>
+    <input type="number" name="rods" value="{{ session.rods }}" required>
+
+    <label>Momeală:</label>
+    <input type="text" name="bait" value="{{ session.bait }}">
+
+    <label>Nadă:</label>
+    <input type="text" name="groundbait" value="{{ session.groundbait }}">
+
+    <label>Pește prins (kg):</label>
+    <input type="number" step="0.01" name="fish_weight" value="{{ session.fish_weight }}">
+
+    <button type="submit">💾 Salvează modificările</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Sesiuni de pescuit</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #eef5ee;
+        }
+        h1 {
+            color: #2b4b2b;
+        }
+        a.button {
+            display: inline-block;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        a.button:hover {
+            background: #0056b3;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+        th {
+            background: #4caf50;
+            color: white;
+        }
+        .actions a {
+            padding: 5px 8px;
+            text-decoration: none;
+            color: white;
+            border-radius: 4px;
+            margin: 0 3px;
+        }
+        .delete {
+            background: red;
+        }
+        .edit {
+            background: orange;
+        }
+        .export {
+            background: green;
+        }
+    </style>
+</head>
+<body>
+    <h1>📋 Lista sesiunilor de pescuit</h1>
+
+    <a href="/add-session" class="button">➕ Adaugă o sesiune nouă</a>
+    <a href="/export" class="button export">📤 Export Excel</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Lacul</th>
+                <th>Data</th>
+                <th>Durata (ore)</th>
+                <th>Stand</th>
+                <th>Lansete</th>
+                <th>Momeală</th>
+                <th>Nadă</th>
+                <th>Pește (kg)</th>
+                <th>Acțiuni</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in sessions %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.lake }}</td>
+                <td>{{ s.date }}</td>
+                <td>{{ s.duration }}</td>
+                <td>{{ s.stand }}</td>
+                <td>{{ s.rods }}</td>
+                <td>{{ s.bait }}</td>
+                <td>{{ s.groundbait }}</td>
+                <td>{{ s.fish_weight }}</td>
+                <td class="actions">
+                    <a href="/edit/{{ s.id }}" class="edit">✏️</a>
+                    <a href="/delete/{{ s.id }}" class="delete" onclick="return confirm('Sigur ștergi această sesiune?')">🗑️</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="10">Nu există sesiuni salvate.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
